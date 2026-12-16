@@ -49,7 +49,7 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 .dh__frame { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 60px -40px rgba(43, 33, 27, .5); isolation: isolate; }
 .dh[data-shape="round"] .dh__frame { aspect-ratio: 1; border-radius: 50%; }
 .dh__frame img { display: block; width: 100%; height: auto; max-height: min(70vh, 40rem); object-fit: contain; }
-.dh[data-shape="round"] .dh__frame img { height: 100%; max-height: none; object-fit: cover; }
+.dh[data-shape="round"] .dh__frame img { height: 100%; max-height: none; object-fit: contain; padding: 14%; }
 
 /* rise: the picture climbs inside its frame from below */
 .dh[data-motion="rise"] .dh__frame { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--ease-out) .1s; }
@@ -103,7 +103,7 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 .dr__item { scroll-snap-align: start; }
 .dr__card { display: grid; gap: .55rem; text-decoration: none; color: inherit; }
 .dr__arch { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius); background: var(--c-surface); isolation: isolate; transition: transform .6s var(--ease-out), box-shadow .6s; }
-.dr__arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s, transform 1.2s var(--ease-out); }
+.dr__arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .6s, transform 1.2s var(--ease-out); }
 .dr__alt { opacity: 0; }
 .dr__card:hover .dr__arch { transform: translateY(-10px); box-shadow: 0 22px 40px -26px rgba(43, 33, 27, .6); }
 .dr__card:hover .dr__arch img { transform: scale(1.05); }
@@ -159,3 +159,8 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
   .dh__frame { clip-path: none !important; }
   .dh__w > span, .dh__body, .dh__actions, .dh__tag, .dh__media { transform: none !important; opacity: 1 !important; }
 }
+
+/* Product page: soft sand pane behind the picture, a wave under the price. */
+.product__main { background: radial-gradient(120% 90% at 50% 110%, var(--c-surface) 55%, color-mix(in srgb, var(--c-surface) 40%, var(--c-bg)) 56%); }
+.product__price { border-bottom: 0; position: relative; }
+.product__price::after { content: ""; position: absolute; inset: auto 0 0; height: 8px; background: radial-gradient(circle at 6px -2px, transparent 6px, var(--c-border) 7px, transparent 8px) 0 0 / 14px 8px repeat-x; }
