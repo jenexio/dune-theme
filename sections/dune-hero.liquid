@@ -1,0 +1,119 @@
+{%- comment -%}
+  Dune's slider. The words sit on the start side, the picture on the other side, always shown
+  whole on a light card (square or round). When a slide becomes active (the platform's data-jx-slideshow sets
+  data-active), each word of the title rises from below one after the other, the picture rises
+  inside its frame and a sun circle drifts behind it. A thin bar fills for the time of the slide.
+  The slides are the store's own (Marketing → Sliders) with the seller's added ones; a store
+  without slides shows its newest products. Everything is CSS: without the platform script the
+  first slide stays.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign slides = s.items
+  if slides.size < s.fill
+    assign need = s.fill | minus: slides.size
+    assign extra = collections['all'].products | where: 'featured_image' | slice: 0, need
+    assign slides = slides | concat: extra
+  endif
+  assign count = slides.size
+-%}
+<section class="dh" data-motion="{{ s.motion }}" data-shape="{{ s.shape }}" style="--dh-speed: {{ s.speed }}s;" aria-roledescription="carousel" aria-label="{{ 'slideshow.label' | t }}">
+  <span class="dh__sun" aria-hidden="true"></span>
+  {%- if count == 0 -%}
+    <div class="dh__empty page-width">
+      <h1 class="dh__title">{{ 'slideshow.empty_title' | t }}</h1>
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'slideshow.shop_all' | t }}</a>
+    </div>
+  {%- else -%}
+  <div class="dh__track page-width" data-jx-slideshow{% if s.autoplay and count > 1 %} data-jx-autoplay="{{ s.speed | times: 1000 }}"{% endif %}>
+    {%- for item in slides -%}
+      {%- liquid
+        if item.featured_image != blank
+          assign image = item.featured_image
+          assign title = item.title
+          assign text = item.description | strip_html | truncatewords: 16
+          assign url = item.url
+          assign label = 'slideshow.view_product' | t
+          assign price = item.price
+        else
+          assign image = item.image | default: item.product.featured_image
+          assign title = item.title | default: item.product.title
+          assign text = item.text
+          assign url = item.url | default: item.product.url
+          assign label = item.button_label | default: s.button_label
+          if label == blank
+            assign label = 'slideshow.discover' | t
+          endif
+          assign price = item.product.price
+        endif
+        assign words = title | split: ' '
+      -%}
+      <article class="dh__slide" data-jx-slide{% if forloop.first %} data-active{% endif %} aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ count }}"{{ item.attributes }}>
+        <div class="dh__text">
+          <p class="dh__count"><b>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</b><span class="dh__line"><i></i></span>{{ count | prepend: '0' | slice: -2, 2 }}</p>
+          {%- if s.eyebrow != blank -%}<p class="dh__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          {%- capture heading -%}
+            {%- for w in words -%}<span class="dh__w"><span style="--i: {{ forloop.index0 }}">{{ w }}</span></span>{% unless forloop.last %} {% endunless %}{%- endfor -%}
+          {%- endcapture -%}
+          {%- if forloop.first -%}<h1 class="dh__title">{{ heading }}</h1>{%- else -%}<h2 class="dh__title">{{ heading }}</h2>{%- endif -%}
+          {%- if text != blank -%}<p class="dh__body">{{ text }}</p>{%- endif -%}
+          <div class="dh__actions">
+            {%- if url != blank -%}<a class="button" href="{{ url }}">{{ label }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>{%- endif -%}
+          </div>
+        </div>
+        <div class="dh__media">
+          <div class="dh__frame">
+            {%- if image != blank -%}
+              <img src="{{ image | image_url }}" alt="{{ title | escape }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+            {%- endif -%}
+          </div>
+          {%- if price -%}<p class="dh__tag"><small>{{ 'dune.from' | t }}</small>{{ price | money }}</p>{%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+    {%- if count > 1 -%}
+      <div class="dh__nav">
+        <button class="dh__arrow" type="button" data-jx-slide-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', size: 18 %}</button>
+        <button class="dh__arrow" type="button" data-jx-slide-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', size: 18 %}</button>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- endif -%}
+  {%- if s.wave -%}
+    <svg class="dh__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 240 10, 480 10, 720 46 S 1200 92, 1440 30 L1440 90 L0 90 Z"/></svg>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.dune_hero.name",
+  "class": "section-dh",
+  "jx_category": "hero",
+  "blocks": [{ "type": "slide-item" }],
+  "settings": [
+    { "type": "store_items", "id": "items", "source": "slides", "item_block": "slide-item", "label": "t:sections.slideshow.slides" },
+    {
+      "type": "select", "id": "motion", "label": "t:sections.motion.label", "default": "rise",
+      "options": [
+        { "value": "rise", "label": "t:sections.motion.rise" },
+        { "value": "curtain", "label": "t:sections.motion.curtain" },
+        { "value": "zoom", "label": "t:sections.motion.zoom" }
+      ]
+    },
+    {
+      "type": "select", "id": "shape", "label": "t:sections.shape.label", "default": "square",
+      "options": [
+        { "value": "round", "label": "t:sections.shape.round" },
+        { "value": "square", "label": "t:sections.shape.square" }
+      ]
+    },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.slideshow.eyebrow" },
+    { "type": "text", "id": "button_label", "label": "t:sections.slideshow.button_label" },
+    { "type": "checkbox", "id": "autoplay", "label": "t:sections.slideshow.autoplay", "default": true },
+    { "type": "range", "id": "speed", "label": "t:sections.slideshow.speed", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 },
+    { "type": "range", "id": "fill", "label": "t:sections.dune_hero.fill", "min": 0, "max": 6, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "wave", "label": "t:sections.wave.label", "default": true }
+  ],
+  "presets": [{ "name": "t:sections.dune_hero.name" }]
+}
+{% endschema %}

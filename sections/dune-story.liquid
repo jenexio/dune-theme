@@ -1,0 +1,61 @@
+{%- comment -%}
+  A story band: the picture is shown whole on a sand card, a round
+  badge with the shop's words turns on its corner, and the text stands beside it. Default words
+  speak of the shop itself, so a new store reads right.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign image = s.image | default: collections['all'].products.first.featured_image
+  assign title = s.title
+  if title == blank
+    assign title = 'story.title' | t
+  endif
+  assign cta = s.button_label
+  if cta == blank
+    assign cta = 'slideshow.shop_all' | t
+  endif
+  assign badge = s.badge
+  if badge == blank
+    assign badge = 'dune.badge' | t
+  endif
+-%}
+<section class="ds" data-side="{{ s.side }}">
+  <div class="page-width ds__grid">
+    <div class="ds__media">
+      <div class="ds__pebble">
+        {%- if image != blank -%}<img src="{{ image | image_url }}" alt="" loading="lazy">{%- endif -%}
+      </div>
+      <svg class="ds__badge" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="ds-circle-{{ section.id }}" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <text><textPath href="#ds-circle-{{ section.id }}"{% unless request.dir == 'rtl' %} textLength="486" lengthAdjust="spacing"{% endunless %}>{{ badge }}{% if request.dir == 'rtl' %}{{ badge }}{% endif %}</textPath></text>
+      </svg>
+    </div>
+    <div class="ds__text">
+      {%- if s.eyebrow != blank -%}<p class="ds__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="ds__title">{{ title }}</h2>
+      <div class="ds__body rte">
+        {%- if s.text != blank -%}{{ s.text }}{%- else -%}<p>{{ 'story.text' | t: shop: shop.name }}</p>{%- endif -%}
+      </div>
+      <a class="button button--outline" href="{{ s.link | default: routes.all_products_collection_url }}">{{ cta }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.story.name",
+  "class": "section-ds",
+  "jx_category": "text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:general.image" },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.slideshow.eyebrow" },
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "richtext", "id": "text", "label": "t:general.text" },
+    { "type": "text", "id": "badge", "label": "t:sections.badge.label" },
+    { "type": "text", "id": "button_label", "label": "t:general.button_label" },
+    { "type": "url", "id": "link", "label": "t:general.link" },
+    { "type": "select", "id": "side", "label": "t:sections.media_text.side", "default": "start",
+      "options": [{ "value": "start", "label": "t:sections.media_text.side_start" }, { "value": "end", "label": "t:sections.media_text.side_end" }] }  ],
+  "presets": [{ "name": "t:sections.story.name" }]
+}
+{% endschema %}

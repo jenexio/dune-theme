@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "hero": {
+      "type": "dune-hero",
+      "settings": {
+        "motion": "rise",
+        "shape": "square",
+        "speed": 6,
+        "autoplay": true,
+        "wave": true
+      }
+    },
+    "new": {
+      "type": "dune-rail",
+      "settings": {
+        "pick": "new",
+        "limit": 8,
+        "tone": "base"
+      }
+    },
+    "story": {
+      "type": "dune-story",
+      "settings": {
+        "side": "start"
+      }
+    },
+    "categories": {
+      "type": "collection-list",
+      "settings": {
+        "style": "overlay",
+        "columns": 3,
+        "limit": 3
+      }
+    },
+    "reviews": {
+      "type": "dune-reviews",
+      "settings": {}
+    },
+    "more": {
+      "type": "dune-rail",
+      "settings": {
+        "pick": "more",
+        "limit": 8,
+        "tone": "base"
+      }
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {
+        "scheme": "base"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "new",
+    "story",
+    "categories",
+    "reviews",
+    "more",
+    "news"
+  ]
+}

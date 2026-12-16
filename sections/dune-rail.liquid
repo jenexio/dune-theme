@@ -1,0 +1,85 @@
+{%- comment -%}
+  Products in arch frames, in one row that scrolls sideways (scroll-snap, a swipe on a phone).
+  The cards sit at two heights, one up, one down, like dunes. On hover the arch lifts and the
+  second picture shows. « Quels produits »: newest, on sale or oldest first.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign source = s.collection | default: collections['all']
+  assign products = source.products
+  case s.pick
+    when 'sale'
+      assign products = products | where: 'compare_at_price'
+      assign key = 'featured.sale_title'
+    when 'more'
+      assign products = products | reverse
+      assign key = 'featured.more_title'
+    else
+      assign key = 'featured.title'
+  endcase
+  assign products = products | slice: 0, s.limit
+  assign title = s.title
+  if title == blank
+    assign title = key | t
+  endif
+-%}
+{%- if products.size > 0 or request.design_mode -%}
+<section class="dr" data-tone="{{ s.tone }}">
+  <div class="page-width dr__head">
+    <h2 class="dr__title">{{ title }}</h2>
+    <a class="dr__all" href="{{ source.url }}">{{ 'featured.view_all' | t }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>
+  </div>
+  {%- if products.size > 0 -%}
+  <div class="page-width"><ul class="dr__row" role="list">
+    {%- for product in products -%}
+      <li class="dr__item">
+        <a class="dr__card" href="{{ product.url }}">
+          <span class="dr__arch">
+            {%- if product.featured_image -%}
+              <img src="{{ product.featured_image | image_url }}" alt="" loading="lazy">
+              {%- if product.images[1] -%}<img class="dr__alt" src="{{ product.images[1] | image_url }}" alt="" loading="lazy">{%- endif -%}
+            {%- endif -%}
+            {%- if product.compare_at_price > product.price -%}<span class="dr__sale">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+            {%- unless product.available -%}<span class="dr__sale dr__sale--off">{{ 'product.sold_out' | t }}</span>{%- endunless -%}
+          </span>
+          <span class="dr__name">{{ product.title }}</span>
+          {% render 'price', product: product %}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul></div>
+  {%- else -%}
+    <p class="page-width muted">{{ 'featured.empty' | t }}</p>
+  {%- endif -%}
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.rail.name",
+  "class": "section-dr",
+  "jx_category": "products",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured.collection" },
+    {
+      "type": "select", "id": "pick", "label": "t:sections.featured.pick", "default": "new",
+      "options": [
+        { "value": "new", "label": "t:sections.featured.pick_new" },
+        { "value": "sale", "label": "t:sections.featured.pick_sale" },
+        { "value": "more", "label": "t:sections.featured.pick_more" }
+      ]
+    },
+    { "type": "range", "id": "limit", "label": "t:sections.featured.limit", "min": 2, "max": 16, "step": 1, "default": 8 },
+    {
+      "type": "select", "id": "tone", "label": "t:general.scheme", "default": "base",
+      "options": [
+        { "value": "base", "label": "t:general.scheme_base" },
+        { "value": "sand", "label": "t:general.scheme_surface" },
+        { "value": "night", "label": "t:general.scheme_dark" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:sections.rail.name" }]
+}
+{% endschema %}

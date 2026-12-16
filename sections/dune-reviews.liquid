@@ -1,0 +1,53 @@
+{%- comment -%}
+  Customers' words (Marketing → Témoignages and the seller's own) as cards that float gently
+  at different heights over a sand band with curved edges. Hidden while the store has none.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign items = s.items
+  assign title = s.title
+  if title == blank
+    assign title = 'testimonials.title' | t
+  endif
+-%}
+{%- if items.size > 0 or request.design_mode -%}
+<section class="dv">
+  <svg class="dv__edge dv__edge--top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 360 0, 1080 0, 1440 60 Z"/></svg>
+  <div class="page-width">
+    <h2 class="dv__title">{{ title }}</h2>
+    {%- if items.size > 0 -%}
+    <ul class="dv__list" role="list">
+      {%- for item in items limit: 6 -%}
+        <li class="dv__card" style="--d: {{ forloop.index0 | times: 0.7 }}s"{{ item.attributes }}>
+          <p class="dv__stars" aria-label="{{ 'testimonials.rating' | t: rating: item.rating }}">
+            {%- for i in (1..5) -%}<span{% if i > item.rating %} class="is-off"{% endif %}>{% render 'icon', name: 'star', size: 14 %}</span>{%- endfor -%}
+          </p>
+          <blockquote>{{ item.text }}</blockquote>
+          <p class="dv__who">
+            {%- if item.avatar != blank -%}<img src="{{ item.avatar | image_url }}" alt="" width="40" height="40" loading="lazy">{%- else -%}<span>{{ item.name | slice: 0 | upcase }}</span>{%- endif -%}
+            {{ item.name }}
+          </p>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- else -%}
+      <p class="muted">{{ 'testimonials.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+  <svg class="dv__edge dv__edge--bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C 360 60, 1080 60, 1440 0 Z"/></svg>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.reviews.name",
+  "class": "section-dv",
+  "jx_category": "social",
+  "blocks": [{ "type": "testimonial-item" }],
+  "settings": [
+    { "type": "store_items", "id": "items", "source": "testimonials", "item_block": "testimonial-item", "label": "t:sections.testimonials.items" },
+    { "type": "text", "id": "title", "label": "t:general.title" }
+  ],
+  "presets": [{ "name": "t:sections.reviews.name" }]
+}
+{% endschema %}
