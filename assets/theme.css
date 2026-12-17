@@ -35,7 +35,7 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 @keyframes dh-bar { to { transform: scaleX(1); } }
 .dh__eyebrow { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c-accent); margin-bottom: 1rem; }
 .dh__title { font-family: var(--f-head); font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem); line-height: 1.06; max-width: 15ch; margin: 0; }
-.dh__w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-inline-end: .26em; }
+.dh__w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .2em; margin-bottom: -.12em; }
 .dh__w > span { display: inline-block; transform: translateY(110%); transition: transform .9s var(--ease-out); transition-delay: calc(var(--i) * 70ms + 150ms); }
 .dh__slide[data-active] .dh__w > span { transform: none; }
 .dh__body { max-width: 42ch; color: var(--c-muted); font-size: 1.0625rem; margin-top: 1.25rem; opacity: 0; transform: translateY(18px); transition: opacity .8s .55s, transform .8s .55s var(--ease-out); }
@@ -49,7 +49,7 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 .dh__frame { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 60px -40px rgba(43, 33, 27, .5); isolation: isolate; }
 .dh[data-shape="round"] .dh__frame { aspect-ratio: 1; border-radius: 50%; }
 .dh__frame img { display: block; width: 100%; height: auto; max-height: min(70vh, 40rem); object-fit: contain; }
-.dh[data-shape="round"] .dh__frame img { height: 100%; max-height: none; object-fit: contain; padding: 14%; }
+.dh[data-shape="round"] .dh__frame img { height: 100%; max-height: none; object-fit: contain; padding: 16%; }
 
 /* rise: the picture climbs inside its frame from below */
 .dh[data-motion="rise"] .dh__frame { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--ease-out) .1s; }
@@ -122,6 +122,8 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 .ds__pebble img { display: block; width: 100%; height: auto; max-height: 36rem; object-fit: contain; }
 .ds__badge { position: absolute; width: clamp(7.5rem, 13vw, 10rem); inset-inline-end: -1rem; bottom: -1rem; background: var(--c-accent); border-radius: 50%; fill: var(--c-on-accent); font-size: 15px; text-transform: uppercase; animation: ds-turn 22s linear infinite; }
 .ds__badge text { direction: ltr; unicode-bidi: plaintext; }
+/* Arabic letters cannot run round a circle and stay joined: the turning badge is left out */
+[dir="rtl"] .ds__badge { display: none; }
 [dir="rtl"] .ds__badge { font-size: 17px; }
 @keyframes ds-turn { to { transform: rotate(360deg); } }
 .ds__eyebrow { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c-accent); }
@@ -163,4 +165,7 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 /* Product page: soft sand pane behind the picture, a wave under the price. */
 .product__main { background: radial-gradient(120% 90% at 50% 110%, var(--c-surface) 55%, color-mix(in srgb, var(--c-surface) 40%, var(--c-bg)) 56%); }
 .product__price { border-bottom: 0; position: relative; }
-.product__price::after { content: ""; position: absolute; inset: auto 0 0; height: 8px; background: radial-gradient(circle at 6px -2px, transparent 6px, var(--c-border) 7px, transparent 8px) 0 0 / 14px 8px repeat-x; }
+.product__price::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--c-border); }
+
+/* an English title on an Arabic page keeps its word order (dir=auto) and still lines up with the right edge */
+[dir="rtl"] .dh__title { text-align: right; }

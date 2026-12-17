@@ -39,7 +39,7 @@
               <img src="{{ product.featured_image | image_url }}" alt="" loading="lazy">
               {%- if product.images[1] -%}<img class="dr__alt" src="{{ product.images[1] | image_url }}" alt="" loading="lazy">{%- endif -%}
             {%- endif -%}
-            {%- if product.compare_at_price > product.price -%}<span class="dr__sale">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+            {%- if product.compare_at_price > product.price -%}<span class="dr__sale" dir="ltr">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
             {%- unless product.available -%}<span class="dr__sale dr__sale--off">{{ 'product.sold_out' | t }}</span>{%- endunless -%}
           </span>
           <span class="dr__name">{{ product.title }}</span>
