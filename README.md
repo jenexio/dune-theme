@@ -3,8 +3,8 @@
 <p align="center"><em>Warm theme with waves between sections and moving sliders: for home, decor, beauty and crafts.</em></p>
 
 <p align="center">
-  <a href="https://github.com/jenexio/dune-theme/releases/latest/download/dune-theme-1.3.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-dune--theme--1.3.0.zip-b5532c?style=flat-square"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.3.0-2b211b?style=flat-square">
+  <a href="https://github.com/jenexio/dune-theme/releases/latest/download/dune-theme-1.4.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-dune--theme--1.4.0.zip-b5532c?style=flat-square"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.4.0-2b211b?style=flat-square">
   <img alt="Languages" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN%20%C2%B7%20AR-2b211b?style=flat-square">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-2b211b?style=flat-square">
 </p>
@@ -46,15 +46,16 @@ The slider takes the store's slides (Marketing → Slides). When there are fewer
 
 ## Every other page
 
-- **Product:** the gallery stays in view while the words scroll; gallery with zoom, option swatches, price per option, quantity, « Buy now » and « Order on WhatsApp ».
-- **Category, search and cart:** product grid, result count, quantities and totals worked out by the server.
+- **Product:** the gallery stays in view while the words scroll; gallery with zoom, option swatches, price and stock left per option, quantity, « Buy now » and « Order on WhatsApp ».
+- **Category and search:** product grid, result count, « Sort by » and a price range; the new list comes in place, without a new page.
+- **Cart:** a panel at the side of the page and a full page, quantities and totals worked out by the server.
 - **About, contact and « page not found ».**
 - **Forms:** contact and newsletter are checked in the browser before sending and again on the server; each field shows its own message.
 - **Languages:** French, English and Arabic, the whole layout mirrored for Arabic.
 
 ## Install
 
-1. Download [`dune-theme-1.3.0.zip`](https://github.com/jenexio/dune-theme/releases/latest/download/dune-theme-1.3.0.zip).
+1. Download [`dune-theme-1.4.0.zip`](https://github.com/jenexio/dune-theme/releases/latest/download/dune-theme-1.4.0.zip).
 2. In Jenexio: **Online store → Themes → Add a theme → Import a zip**.
 3. Open **Personnaliser** to set the colours, fonts and sections, then **Publish**.
 
@@ -75,6 +76,13 @@ templates/   which sections each page shows
 Edit them in Jenexio's code editor, or here, then zip these folders and import the zip again.
 
 ## Changes
+
+**1.4.0**
+
+- The shop, category and search pages have « Sort by » and a price range. The new list comes in place, without a new page; each of the two can be hidden in « Customize ».
+- « Only 3 left » is said of the options chosen (size, colour…), and the quantity stops at what is left of them.
+- « You may also like » shows the other products of the category again: it stayed empty for a product that has a category.
+- On a dark background the store’s logo stays readable: in white when it is see-through, on a light plate when the picture has a background of its own.
 
 **1.3.0**
 
