@@ -3,8 +3,8 @@
 <p align="center"><em>Warm theme with waves between sections and moving sliders: for home, decor, beauty and crafts.</em></p>
 
 <p align="center">
-  <a href="https://github.com/jenexio/dune-theme/releases/latest/download/dune-theme-1.4.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-dune--theme--1.4.0.zip-b5532c?style=flat-square"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.4.0-2b211b?style=flat-square">
+  <a href="https://github.com/jenexio/dune-theme/releases/latest/download/dune-theme-1.4.1.zip"><img alt="Download" src="https://img.shields.io/badge/download-dune--theme--1.4.1.zip-b5532c?style=flat-square"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.4.1-2b211b?style=flat-square">
   <img alt="Languages" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN%20%C2%B7%20AR-2b211b?style=flat-square">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-2b211b?style=flat-square">
 </p>
@@ -55,7 +55,7 @@ The slider takes the store's slides (Marketing → Slides). When there are fewer
 
 ## Install
 
-1. Download [`dune-theme-1.4.0.zip`](https://github.com/jenexio/dune-theme/releases/latest/download/dune-theme-1.4.0.zip).
+1. Download [`dune-theme-1.4.1.zip`](https://github.com/jenexio/dune-theme/releases/latest/download/dune-theme-1.4.1.zip).
 2. In Jenexio: **Online store → Themes → Add a theme → Import a zip**.
 3. Open **Personnaliser** to set the colours, fonts and sections, then **Publish**.
 
@@ -76,6 +76,13 @@ templates/   which sections each page shows
 Edit them in Jenexio's code editor, or here, then zip these folders and import the zip again.
 
 ## Changes
+
+**1.4.1**
+
+- The messages to the customer (« The cart has been updated »…) and the cookie banner wear the theme’s style: a light capsule, and a sand drawer with a round top. Six models of each, every detail can be changed in « Customize » → Theme settings.
+- « Cookie settings » at the foot of every page: a visitor can change the choice at any time, as the privacy policy says.
+- A product with a single photo shows it at its full size when the small pictures are set at the side.
+- A long store name or a wide logo fits the top bar of every phone.
 
 **1.4.0**
 
